@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Array de Frutas</title>
+</head>
+<body>
+
+    <h1>Barraca da Maria🍓🍍🍌</h1>
+
+    <button onclick="mostrarFrutas()">Mostrar Frutas</button>
+    <button onclick="adicionarFruta()">Adicionar Fruta</button>
+    <button onclick="removerFruta()">Remover Última</button>
+
+    <p id="listaFrutas"></p>
+
+    <script>
+        
+        let frutas = ["Maçã", "Banana", "Uva"];
+
+     
+        function mostrarFrutas() {
+            // o length é usado para puxar os elementos de um array e contar quantos 
+            // elementos tem nele 
+            if (frutas.length === 0) {
+                document.getElementById("listaFrutas").innerHTML = "Nenhuma fruta cadastrada.";
+            } else {
+                // concatenar todos os seus elementos em uma única string, retornando-a
+                document.getElementById("listaFrutas").innerHTML = 
+                    "Frutas: " + frutas.join(" |");
+            }
+        }
+
+  
+        function adicionarFruta() {
+            let novaFruta = prompt("Digite o nome da fruta:");
+
+            if (novaFruta && novaFruta.trim() !== "") {
+                //  é utilizado para adicionar um ou mais elementos ao final de um array existente
+                frutas.push(novaFruta);
+                mostrarFrutas(); 
+            }
+        }
+
+    
+        function removerFruta() {
+            if (frutas.length === 0) {
+                alert("O array já está vazio!");
+            } else {
+                // é utilizado para remover o último elemento de um array e retornar esse elemento removido
+                frutas.pop();
+                mostrarFrutas(); 
+            }
+        }
+    </script> 
+</body>
+</html>
